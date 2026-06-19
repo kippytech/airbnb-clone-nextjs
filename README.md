@@ -69,19 +69,19 @@ http://localhost:3000
 ---
 
 ### Architecture Overview
-# Frontend communicates with backend via REST API
-# Django handles authentication, business logic, and data storage
-# PostgreSQL used for persistent data
-# WebSockets enable real-time messaging
-# Docker ensures consistent local development environment
+Frontend communicates with backend via REST API
+Django handles authentication, business logic, and data storage
+PostgreSQL used for persistent data
+WebSockets enable real-time messaging
+Docker ensures consistent local development environment
 
 ---
 
 ### Environment Setup
 
-# Create a .env file where required for:
+Create a .env file where required for:
 
-# Database credentials
-# Django secret key
-# API base URLs
-# Any third-party service keys
+Database credentials
+Django secret key
+API base URLs
+Any third-party service keys
