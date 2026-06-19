@@ -1,43 +1,87 @@
-# Djangobnb - Fullstack Airbnb clone - Next.js 14 / React, Tailwind, Django, Django Rest Framework
+# Airbnb Clone (Fullstack Web Application)
 
-This repository is for the frontend part of my video tutorial series. You can find it here:
-[YOUTUBE PLAYLIST](https://www.youtube.com/playlist?list=PLpyspNLjzwBnP-906FBRP5qzB4YXjMvnT)
+A fullstack Airbnb-style platform built with **Next.js 14, Django, Django REST Framework, and Docker**.  
+It features a modern booking system, authentication, real-time communication, and a responsive UI.
 
-## Things you will learn and implement
+---
 
-- Next.js 14
+## Tech Stack
+
+### Frontend
+- Next.js 14 (App Router)
 - React
-- Tailwind
+- Tailwind CSS
+
+### Backend
 - Django
-- Django rest framework
-- Docker compose
-- Postgresql
-- Deployment to Digital Ocean
+- Django REST Framework
+- Django Allauth (authentication)
+- WebSockets for real-time features
 
-## Features in this project
+### Infrastructure
+- Docker & Docker Compose
+- PostgreSQL
 
-- Fully responsive design built with Tailwind
-- Authentication using Django Allauth (Email log in)
-- How to use react-date-range and other packages
-- How to upload images using fetch
-- Live chat using web sockets
+---
+
+## Features
+
+- Responsive UI built with Tailwind CSS
+- Email-based authentication system
+- Property listing and booking system
+- Image upload support via API
+- Date selection with `react-date-range`
+- Real-time chat functionality using WebSockets
+- Containerized development setup with Docker
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Requirements
+- Node.js
+- Docker & Docker Compose
+
+---
+
+### Run the backend and database
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Run the frontend
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm install
+npm run dev
+```
+
+---
+
+### Open the app
+```text
+http://localhost:3000
+```
+
+---
+
+### Architecture Overview
+# Frontend communicates with backend via REST API
+# Django handles authentication, business logic, and data storage
+# PostgreSQL used for persistent data
+# WebSockets enable real-time messaging
+# Docker ensures consistent local development environment
+
+---
+
+### Environment Setup
+
+# Create a .env file where required for:
+
+# Database credentials
+# Django secret key
+# API base URLs
+# Any third-party service keys
