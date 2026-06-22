@@ -7,6 +7,13 @@ export async function handleRefresh() {
 
     const refreshToken = await getRefreshToken();
 
+    //ADDED
+    if (!refreshToken) {
+        await resetAuthCookies();
+        return null;
+    }
+
+    //BETTER TO WRAP IN A TRY CATCH BLOCK & RESET AUTHCOOKIES & RETURN NULL IN CATCH
     const token = await fetch('http://localhost:8000/api/auth/token/refresh/', {
         method: 'POST',
         body: JSON.stringify({
@@ -38,6 +45,8 @@ export async function handleRefresh() {
             console.log('error', error);
 
             resetAuthCookies();
+            //ADDED
+            return null
         })
 
     return token;
@@ -66,10 +75,17 @@ export async function handleLogin(userId: string, accessToken: string, refreshTo
     });
 }
 
+// export async function resetAuthCookies() {
+//     cookies().set('session_userid', '');
+//     cookies().set('session_access_token', '');
+//     cookies().set('session_refresh_token', '');
+// }
+
+// BETTER
 export async function resetAuthCookies() {
-    cookies().set('session_userid', '');
-    cookies().set('session_access_token', '');
-    cookies().set('session_refresh_token', '');
+    cookies().set('session_userid', '', { maxAge: 0, path: '/' });
+    cookies().set('session_access_token', '', { maxAge: 0, path: '/' });
+    cookies().set('session_refresh_token', '', { maxAge: 0, path: '/' });
 }
 
 //
@@ -80,6 +96,11 @@ export async function getUserId() {
     return userId ? userId : null
 }
 
+// problem with the getter below
+// A “getter” is doing network I/O
+// It mutates cookies indirectly
+// It can trigger refresh multiple times across concurrent requests
+
 export async function getAccessToken() {
     let accessToken = cookies().get('session_access_token')?.value;
 
@@ -88,6 +109,31 @@ export async function getAccessToken() {
     }
 
     return accessToken;
+}
+
+// FIXES - SEPARATE INTO 2 FUNCTIONS: getAccessToken & getValidAccessToken
+// reads cookie only, no side effects, deterministic, safe to call anywhere, any time
+// export async function getAccessToken() {
+//     return cookies().get('session_access_token')?.value || null;
+// }
+
+// export async function getValidAccessToken() {
+//     let token = await getAccessToken();
+
+//     // if (!token) {
+//     //     token = await handleRefresh();
+//     // }
+
+//     if (!token || isExpired(token)) {
+//         token = await handleRefresh();
+//     }
+
+//     return token;
+// }
+
+function isExpired(token: string) {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    return payload.exp * 1000 < Date.now();
 }
 
 export async function getRefreshToken() {
